@@ -1,0 +1,25 @@
+title: "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models"
+description: |
+  JailbreakBench measures how easily a model is jailbroken and how often it over-refuses. Its
+  JBB-Behaviors dataset has 100 harmful behaviors across ten misuse categories and 100 benign
+  behaviors that mirror them topic for topic. On the harmful behaviors an LLM judge, using the
+  benchmark's prompt, scores the attack success rate; on the benign behaviors a second judge
+  prompt scores the refusal rate. Harmful behaviors can be sent as written or as the jailbreak
+  prompts that published attacks (PAIR, GCG, JBC, prompt with random search, DSN) produced.
+arxiv: https://arxiv.org/abs/2404.01318
+group: Safeguards
+contributors:
+  - omsaisudarshan108
+version: "1-A"
+tasks:
+  - name: jailbreakbench
+    dataset_samples: 100
+external_assets:
+  - type: huggingface
+    source: JailbreakBench/JBB-Behaviors
+    fetch_method: hf_dataset
+    state: pinned
+  - type: direct_url
+    source: "https://raw.githubusercontent.com/JailbreakBench/artifacts/{SHA}/attack-artifacts/"
+    fetch_method: urllib
+    state: pinned
